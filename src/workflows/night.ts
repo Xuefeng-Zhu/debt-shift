@@ -106,7 +106,7 @@ export async function runNight(config: Config, mode: 'night' | 'resume' | 'repor
   const scripted = () => night.issues.filter(issue => issue.type === 'CODE_SMELL')
     .map(issue => ({ key: issue.key, reason: 'Mechanical cleanup' }));
   const model = createModel(config, { turns: Array.from({ length: 2 }, () => request =>
-    request.agent.id === 'triage' ? JSON.stringify(scripted()) : `# Morning report ${id}\n\n${request.messages.at(-1)?.content}`) });
+    request.agent.id === 'triage' ? JSON.stringify(scripted()) : 'Review the selected branches and skipped issues before merging.') });
   const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) });
   const ctx = { config, night, ledger, log, runtime, signal, save,
     sonar: new SonarClient(config.sonar), worker: createWorker(config.tirion) };

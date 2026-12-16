@@ -66,7 +66,11 @@ it('resumes the in-flight Omega step after SIGKILL without repeating completed w
     expect(ledger()?.issues).toMatchObject({
       one: { status: 'done', attempts: 1 }, two: { status: 'done', attempts: 1 }, three: { status: 'skipped' },
     });
-    expect(read(`reports/${id}-morning-report.md`)).toContain('Morning report');
+    const report = read(`reports/${id}-morning-report.md`);
+    expect(report).toContain('Morning report');
+    expect(report).toContain('2 fixed, 0 abandoned, 1 skipped; 0 draft PRs.');
+    expect(report).toContain('Needs human review: BUG: 1');
+    expect(report).toContain('## Slack');
     expect(await launch(root, 'status').exit).toContain('"done":2');
     expect(read('workers.log')).toBe('one.ts new\ntwo.ts new\ntwo.ts sess_abcdef\n');
     expect(read('calls.log').match(/issues\/search/g)).toHaveLength(2);

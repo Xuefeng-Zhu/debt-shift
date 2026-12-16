@@ -38,6 +38,7 @@ export interface Night {
   before?: Metrics;
   after?: Metrics;
   finished?: boolean;
+  endedAt?: string;
 }
 
 export interface Context {
