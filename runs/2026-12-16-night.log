@@ -1,0 +1,72 @@
+21:50:27 night Starting 2026-12-16
+21:50:27 omega workflow.started
+21:50:27 omega workflow.superstep.started
+21:50:27 omega workflow.step.started
+21:50:27 omega workflow.step.finished
+21:50:27 omega workflow.checkpointed
+21:50:27 omega workflow.superstep.started
+21:50:27 omega workflow.step.started
+21:50:28 triage 36 unresolved of 36
+21:50:28 omega workflow.step.finished
+21:50:28 omega workflow.checkpointed
+21:50:28 omega workflow.superstep.started
+21:50:28 omega workflow.step.started
+21:51:05 omega workflow.step.finished
+21:51:05 omega workflow.checkpointed
+21:51:05 omega workflow.superstep.started
+21:51:05 omega workflow.step.started
+21:51:05 triage AaKAsFHDnoY45JYG_ycP skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFHDnoY45JYG_ycQ skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFHDnoY45JYG_ycR skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFHDnoY45JYG_ycS skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFG7noY45JYG_ycH skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFG7noY45JYG_ycI skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFG9noY45JYG_ycJ skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFG9noY45JYG_ycK skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFG9noY45JYG_ycL skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFG_noY45JYG_ycM skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFHBnoY45JYG_ycO skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFHBnoY45JYG_ycN skipped: Rule not allowlisted: javascript:S8786
+21:51:05 triage AaKAsFFpnoY45JYG_yb1 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFFJnoY45JYG_yb0 skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFEtnoY45JYG_ybw skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFEYnoY45JYG_ybv skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFE7noY45JYG_yby queued: CardTitle forwards children through spread props; explicitly rendering them inside h3 preserves behavior.
+21:51:05 triage AaKAsFE9noY45JYG_ybz queued: DrawerTitle forwards children through spread props; explicitly rendering them inside h2 preserves behavior.
+21:51:05 triage AaKAsFE6noY45JYG_ybx skipped: Rule not allowlisted: typescript:S6852
+21:51:05 triage AaKAsFF3noY45JYG_yb2 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGCnoY45JYG_yb6 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFF-noY45JYG_yb5 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFF7noY45JYG_yb3 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFF7noY45JYG_yb4 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGlnoY45JYG_ycD skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGenoY45JYG_ycA skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGnnoY45JYG_ycE skipped: Needs human review: BUG
+21:51:05 triage AaKAsFGnnoY45JYG_ycF skipped: Needs human review: BUG
+21:51:05 triage AaKAsFGnnoY45JYG_ycG skipped: Needs human review: BUG
+21:51:05 triage AaKAsFGinoY45JYG_ycC skipped: Needs human review: VULNERABILITY
+21:51:05 triage AaKAsFGhnoY45JYG_ycB skipped: Needs human review: BUG
+21:51:05 triage AaKAsFGNnoY45JYG_yb8 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGEnoY45JYG_yb7 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGSnoY45JYG_yb9 skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGSnoY45JYG_yb- skipped: Rule not allowlisted: typescript:S8786
+21:51:05 triage AaKAsFGcnoY45JYG_yb_ skipped: Rule not allowlisted: typescript:S8786
+21:51:05 omega workflow.step.finished
+21:51:05 omega workflow.checkpointed
+21:51:05 omega workflow.superstep.started
+21:51:05 omega workflow.step.started
+21:51:08 omega workflow.step.finished
+21:51:08 omega workflow.checkpointed
+21:51:08 omega workflow.superstep.started
+21:51:08 omega workflow.step.started
+21:51:08 fixer AaKAsFE7noY45JYG_yby attempt 1
+21:53:06 omega workflow.step.finished
+21:53:06 omega workflow.checkpointed
+21:53:06 omega workflow.superstep.started
+21:53:06 omega workflow.step.started
+21:53:06 verifier AaKAsFE7noY45JYG_yby npx eslint src/components/ui/card.tsx
+21:54:12 verifier AaKAsFE7noY45JYG_yby npx tsc --noEmit -p .
+21:56:31 verifier AaKAsFE7noY45JYG_yby npx vitest related src/components/ui/card.tsx --run
+21:58:07 omega workflow.step.failed
+21:58:07 omega workflow.checkpointed
+21:58:07 omega workflow.failed
