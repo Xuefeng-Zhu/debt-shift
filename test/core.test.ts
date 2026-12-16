@@ -95,6 +95,14 @@ const issue: Issue = {
   file: 'src/main.ts', message: 'Unused import', line: 5,
 };
 
+it.each([
+  ['tests/main.ts', 'low'], ['src/__tests__/main.ts', 'low'], ['src/spec/main.js', 'low'],
+  ['main.spec.mts', 'low'], ['src/main.test.jsx', 'low'], ['contest/main.ts', 'medium'],
+  ['specification/main.ts', 'medium'], ['src/main.test.ts.bak', 'medium'],
+])('classifies test directory and suffix boundaries for %s', (file, grade) => {
+  expect(assessRisk({ ...issue, severity: 'MAJOR', file }).grade).toBe(grade);
+});
+
 it('grades by scope, severity, rule and test location', () => {
   expect(assessRisk(issue).grade).toBe('low');
   const heading = { ...issue, rule: 'typescript:S6850', file: 'card.tsx' };

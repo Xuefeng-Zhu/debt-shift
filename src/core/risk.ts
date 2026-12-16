@@ -35,7 +35,8 @@ export function assessRisk(issue: Issue, maxLines = 50): Risk {
   }
   if (!mechanical.has(id)) return { grade: 'high', reason: `Rule not allowlisted: ${rule}` };
 
-  const test = /(^|\/)(__tests__|tests?|spec)\/|\.(test|spec)\.[cm]?[jt]sx?$/.test(file);
+  const test = /(?:^|\/)(?:__tests__|tests?|spec)\//.test(file)
+    || /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(file);
   const low = test || (severity !== 'MAJOR' && lines === 1 && id !== 'S1874');
   return {
     grade: low ? 'low' : 'medium',

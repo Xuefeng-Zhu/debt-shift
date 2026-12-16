@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import type { Config } from '../core/config.js';
+import { resolveExecutable } from '../core/executable.js';
 import type { Issue } from '../core/risk.js';
 
 const count = z.int().nonnegative().nullish();
@@ -59,8 +60,15 @@ function result(code: number, stdout: string) {
 
 export type Worker = (task: Task) => Promise<ReturnType<typeof result>>;
 
+// Share the startup lookup between the model adapter and the Fixer. Injected
+// workers need no system Tirion installation and do not change the default.
+let tirionBin: string | undefined;
+
 // One invocation per durable step: the workflow owns retries and the nightly budget.
-export function createWorker(config: Config['tirion'], executable = 'tirion'): Worker {
+export function createWorker(config: Config['tirion'], executable?: string): Worker {
+  const binary = executable === undefined
+    ? (tirionBin ??= resolveExecutable('tirion'))
+    : resolveExecutable('tirion', { DEBT_SHIFT_TIRION_BIN: executable });
   return task => new Promise((accept, reject) => {
     const cwd = resolve(task.cwd);
     const args = [
@@ -73,7 +81,7 @@ export function createWorker(config: Config['tirion'], executable = 'tirion'): W
     delete env.SONAR_TOKEN;
     delete env.GITHUB_TOKEN;
     delete env.GH_TOKEN;
-    const child = execFile(executable, args, {
+    const child = execFile(binary, args, {
       cwd, env, signal: task.signal, timeout: config.timeoutSeconds * 1000,
       killSignal: 'SIGKILL', maxBuffer: 8 * 1024 * 1024,
     }, (error, stdout) => {

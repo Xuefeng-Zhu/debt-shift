@@ -54,6 +54,7 @@ The script disables publishing, starts a separate process group, kills it after 
 | `SONAR_ORGANIZATION` / `SONAR_PROJECT_KEY` | `xuefeng-zhu` / `Xuefeng-Zhu_OpenSlot` |
 | `SONAR_TOKEN` | Bearer token for the Sonar Web API; keep it out of Git |
 | `SONAR_PUBLIC_READS` | `0`; `1` permits tokenless reads on public projects only, with scans disabled. A supplied token still takes precedence. |
+| `DEBT_SHIFT_GIT_BIN` / `DEBT_SHIFT_TIRION_BIN` | Optional absolute executable paths. Otherwise each tool is resolved once from absolute entries in the startup `PATH`. Use trusted directories; group- or world-writable binaries and their containing directories are rejected. |
 | `DEBT_SHIFT_TARGET` | `/workspace/work/openslot` |
 | `DEBT_SHIFT_REPO` / `DEBT_SHIFT_BASE` | `Xuefeng-Zhu/OpenSlot` / `main` for GitHub PRs |
 | `DEBT_SHIFT_MODEL` | `tirion` or `scripted` for Triage and Reporter. Scripted mode **does not fake the Fixer or Sonar**. |

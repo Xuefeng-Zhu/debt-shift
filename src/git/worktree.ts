@@ -2,9 +2,12 @@ import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Issue } from '../core/risk.js';
+import { resolveExecutable } from '../core/executable.js';
+
+const gitBin = resolveExecutable('git');
 
 function git(cwd: string, ...args: string[]) {
-  return execFileSync('git', args, {
+  return execFileSync(gitBin, args, {
     cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000,
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_DIR: undefined,
       GIT_WORK_TREE: undefined, GIT_INDEX_FILE: undefined, GIT_COMMON_DIR: undefined },

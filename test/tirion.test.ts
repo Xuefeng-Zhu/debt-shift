@@ -18,6 +18,15 @@ const request: ModelRequest = {
 
 afterEach(() => vi.unstubAllEnvs());
 
+it('pins the configured Tirion executable before running worker tasks', async () => {
+  vi.stubEnv('DEBT_SHIFT_TIRION_BIN', fake);
+  const worker = createWorker(config.tirion);
+  vi.stubEnv('DEBT_SHIFT_TIRION_BIN', 'invalid');
+  const result = await worker({ prompt: 'hello', mode: 'ask', cwd });
+  expect(result.sessionId).toBe('sess_fake');
+  expect(() => createWorker(config.tirion, './tirion')).toThrow('DEBT_SHIFT_TIRION_BIN');
+});
+
 it('runs a bounded build with literal prompt, resume and no publishing secrets', async () => {
   vi.stubEnv('SONAR_TOKEN', 'secret').stubEnv('GITHUB_TOKEN', 'secret');
   const prompt = fixPrompt({ key: 'x', rule: 'S1128', file: 'a b.ts', line: 9, message: '$(echo test)',
