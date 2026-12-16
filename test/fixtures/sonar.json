@@ -1,0 +1,37 @@
+{
+  "first": {
+    "paging": { "pageIndex": 1, "pageSize": 2, "total": 3 },
+    "issues": [
+      {
+        "key": "A", "component": "demo:src/index.ts", "rule": "typescript:S1128",
+        "severity": "MINOR", "type": "CODE_SMELL", "message": "Remove unused import",
+        "line": 2, "textRange": { "startLine": 2, "endLine": 4, "startOffset": 0, "endOffset": 1 }
+      },
+      {
+        "key": "B", "component": "demo:test/a.test.ts", "rule": "typescript:S3863",
+        "severity": "MAJOR", "type": "CODE_SMELL", "message": "Merge imports", "line": 7
+      }
+    ]
+  },
+  "last": {
+    "paging": { "pageIndex": 2, "pageSize": 2, "total": 3 },
+    "issues": [
+      {
+        "key": "C", "component": "demo", "rule": "typescript:S9999",
+        "severity": "INFO", "type": "CODE_SMELL", "message": "Project issue"
+      }
+    ]
+  },
+  "measures": {
+    "component": {
+      "key": "demo",
+      "measures": [
+        { "metric": "bugs", "value": "3" },
+        { "metric": "sqale_index", "value": "1234", "bestValue": false },
+        { "metric": "vulnerabilities", "value": "0" },
+        { "metric": "code_smells", "value": "42" }
+      ]
+    }
+  },
+  "gate": { "projectStatus": { "status": "ERROR", "conditions": [] } }
+}
