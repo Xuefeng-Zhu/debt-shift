@@ -35,7 +35,7 @@ export function isTerminal(value: Status) {
   return next[value].length === 0;
 }
 
-function readLedger(path: string): Ledger | undefined {
+export function readLedger(path: string): Ledger | undefined {
   try {
     return ledger.parse(JSON.parse(readFileSync(path, 'utf8')));
   } catch (error) {
@@ -61,7 +61,7 @@ export function openLedger(nightId: string, directory = 'state', now = () => new
     nightId, startedAt: now().toISOString(), issues: previous?.issues ?? {},
   });
 
-  function update(key: string, target: Status, details: Pick<Entry, 'reason' | 'sessionId' | 'prUrl'> = {}) {
+  function update(key: string, target: Status, details: Pick<Entry, 'reason' | 'sessionId' | 'prUrl'> = {}, retry = false) {
     if (!key || key in Object.prototype) throw new Error('Invalid issue key');
     const old = current.issues[key];
     if (old && isTerminal(old.status)) return;
@@ -69,7 +69,7 @@ export function openLedger(nightId: string, directory = 'state', now = () => new
       : target === 'queued' || target === 'skipped';
     if (!allowed) throw new Error(`Invalid transition: ${old?.status} -> ${target}`);
     const timestamp = now().toISOString();
-    const attempt = target === 'fixing' && old?.status !== 'fixing';
+    const attempt = target === 'fixing' && (retry || old?.status !== 'fixing');
     const updated: Entry = {
       ...old, ...details, nightId, status: target,
       attempts: (old?.attempts ?? 0) + Number(attempt),

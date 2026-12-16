@@ -9,7 +9,10 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "night": "node --env-file-if-exists=.env --import tsx src/cli.ts night",
+    "report": "node --env-file-if-exists=.env --import tsx src/cli.ts report",
+    "status": "node --env-file-if-exists=.env --import tsx src/cli.ts status"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.4.2",
@@ -20,6 +23,7 @@
     "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.5",
+    "tsx": "^4.23.16",
     "typescript": "5.9",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"

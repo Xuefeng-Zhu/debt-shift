@@ -19,6 +19,15 @@ const environment = z.object({
   DEBT_SHIFT_MAX_MINUTES: positive(480),
   DEBT_SHIFT_TIMEOUT_SECONDS: positive(600).pipe(z.number().max(2147483)),
   DEBT_SHIFT_MAX_LINES: positive(50),
+  DEBT_SHIFT_CHECKS: z.string().transform((value, ctx) => {
+    try { return JSON.parse(value) as unknown; }
+    catch { ctx.addIssue({ code: 'custom', message: 'Expected JSON command arrays' }); return z.NEVER; }
+  }).pipe(z.array(z.array(text).min(1)).min(1)).default([
+    ['npx', 'eslint', '{file}'], ['npx', 'tsc', '--noEmit', '-p', '.'],
+    ['npx', 'vitest', 'related', '{file}', '--run'],
+  ]),
+  DEBT_SHIFT_REPO: text.default('Xuefeng-Zhu/OpenSlot'),
+  DEBT_SHIFT_BASE: text.default('main'),
   DEBT_SHIFT_SCAN: flag,
   DEBT_SHIFT_OPEN_PRS: flag,
   GITHUB_TOKEN: z.string().trim().optional(),
@@ -43,6 +52,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     maxAttempts: values.DEBT_SHIFT_MAX_ATTEMPTS,
     maxMinutes: values.DEBT_SHIFT_MAX_MINUTES,
     maxLines: values.DEBT_SHIFT_MAX_LINES,
+    checks: values.DEBT_SHIFT_CHECKS,
+    repo: values.DEBT_SHIFT_REPO,
+    base: values.DEBT_SHIFT_BASE,
     scan: values.DEBT_SHIFT_SCAN,
     openPrs: values.DEBT_SHIFT_OPEN_PRS,
     githubToken: values.GITHUB_TOKEN,

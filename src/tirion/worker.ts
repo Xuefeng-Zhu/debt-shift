@@ -21,6 +21,7 @@ export interface Task {
   mode: 'ask' | 'build';
   sessionId?: string;
   signal?: AbortSignal;
+  onSession?: (id: string) => void;
 }
 
 export function fixPrompt(issue: Issue, failure?: string) {
@@ -80,6 +81,16 @@ export function createWorker(config: Config['tirion'], executable = 'tirion'): W
       if (error?.signal === 'SIGINT') return accept(result(130, stdout));
       if (error && typeof error.code !== 'number') return reject(new Error(`Tirion execution failed: ${error.code}`));
       accept(result(Number(error?.code ?? 0), stdout));
+    });
+    let diagnostics = '';
+    child.stderr?.on('data', chunk => {
+      diagnostics = (diagnostics + chunk).slice(-4096);
+      const id = /^tirion: session (sess_[\da-f]+)\s/m.exec(diagnostics)?.[1];
+      if (id && task.onSession) {
+        diagnostics = '';
+        try { task.onSession(id); }
+        catch (error) { child.kill('SIGKILL'); reject(error); }
+      }
     });
     child.stdin?.end();
   });

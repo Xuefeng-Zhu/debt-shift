@@ -11,6 +11,24 @@ function git(cwd: string, ...args: string[]) {
   });
 }
 
+export function head(path: string) {
+  return git(path, 'rev-parse', 'HEAD').trim();
+}
+
+export function assertBranch(path: string, branch: string) {
+  if (git(path, 'branch', '--show-current').trim() !== branch) throw new Error('Unexpected branch');
+}
+
+export function commitFix(path: string, file: string, message: string) {
+  git(path, '--literal-pathspecs', 'commit', '-m', message, '--', file);
+  return head(path);
+}
+
+export function pushBranch(path: string, branch: string) {
+  assertBranch(path, branch);
+  git(path, 'push', 'origin', `HEAD:refs/heads/${branch}`);
+}
+
 export function branchName({ rule, key }: Pick<Issue, 'rule' | 'key'>) {
   const id = rule.split(':').at(-1);
   if (!id || !/^[\w-]+$/.test(id) || !/^[\w-]+$/.test(key)) throw new Error('Invalid issue identifier');
