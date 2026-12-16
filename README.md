@@ -28,7 +28,7 @@ Read `runs/YYYY-MM-DD-night.log` for local time, the adjacent `.jsonl` for ISO t
 ## The five roles
 
 1. **Triage** pages through open and confirmed findings on SonarQube Cloud US. Deterministic rules exclude unsafe locations, unsupported rules, bugs, vulnerabilities, severe or oversized changes. An Omega agent using Tirion in Ask mode orders eligible issues and gives one reason each. The queue cannot exceed the issue budget.
-2. **Fixer** prepares `state/worktrees/debt-shift/<rule>-<shortkey>` and invokes Tirion headlessly in Build mode with `fail-on-ask`. The prompt limits edits to one issue. A saved session ID lets a retry use `--resume` with verifier feedback.
+2. **Fixer** prepares `state/worktrees/debt-shift/<rule>-<shortkey>` and invokes Tirion headlessly in Build mode with `fail-on-ask`. The prompt limits edits to one issue. If present, the main checkout's `node_modules` is symlinked into new worktrees; use trusted targets only. A saved session ID lets a retry use `--resume` with verifier feedback.
 3. **Verifier** checks the branch, commit, changed file and added-plus-deleted line count. It runs ESLint, TypeScript and related Vitest tests in the worktree. Optional branch analysis checks for the old issue and new issues. Verification failures retry within budget, then become abandoned.
 4. **Publisher** commits verified changes locally. Only `DEBT_SHIFT_OPEN_PRS=1` enables pushing to `origin` and opening a **draft** via the GitHub REST API. It checks for an existing PR before creating one. Humans review and merge.
 5. **Reporter** reads the ledger and project snapshots, uses a read-only Omega agent for the handoff, and renders the evidence in a fixed template. If the model is unavailable it still produces a ledger-based report.
@@ -53,6 +53,7 @@ The script disables publishing, starts a separate process group, kills it after 
 | `SONAR_HOST_URL` | `https://sonarqube.us` (US region) |
 | `SONAR_ORGANIZATION` / `SONAR_PROJECT_KEY` | `xuefeng-zhu` / `Xuefeng-Zhu_OpenSlot` |
 | `SONAR_TOKEN` | Bearer token for the Sonar Web API; keep it out of Git |
+| `SONAR_PUBLIC_READS` | `0`; `1` permits tokenless reads on public projects only, with scans disabled. A supplied token still takes precedence. |
 | `DEBT_SHIFT_TARGET` | `/workspace/work/openslot` |
 | `DEBT_SHIFT_REPO` / `DEBT_SHIFT_BASE` | `Xuefeng-Zhu/OpenSlot` / `main` for GitHub PRs |
 | `DEBT_SHIFT_MODEL` | `tirion` or `scripted` for Triage and Reporter. Scripted mode **does not fake the Fixer or Sonar**. |

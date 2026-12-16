@@ -6,7 +6,8 @@ const positive = (fallback: number) => z.string().regex(/^[1-9]\d*$/)
   .transform(Number).pipe(z.int().positive()).default(fallback);
 
 const environment = z.object({
-  SONAR_TOKEN: text,
+  SONAR_TOKEN: z.string().trim().default(''),
+  SONAR_PUBLIC_READS: flag,
   SONAR_HOST_URL: z.url({ protocol: /^https$/ }).default('https://sonarqube.us'),
   SONAR_ORGANIZATION: text.default('xuefeng-zhu'),
   SONAR_PROJECT_KEY: text.default('Xuefeng-Zhu_OpenSlot'),
@@ -31,6 +32,8 @@ const environment = z.object({
   DEBT_SHIFT_SCAN: flag,
   DEBT_SHIFT_OPEN_PRS: flag,
   GITHUB_TOKEN: z.string().trim().optional(),
+}).refine(env => env.SONAR_TOKEN || (env.SONAR_PUBLIC_READS && !env.DEBT_SHIFT_SCAN), {
+  path: ['SONAR_TOKEN'], message: 'Required unless using public reads without scans',
 }).refine(env => !env.DEBT_SHIFT_OPEN_PRS || env.GITHUB_TOKEN, {
   path: ['GITHUB_TOKEN'], message: 'Required for draft PRs',
 });

@@ -27,8 +27,9 @@ async function command(ctx: Context, job: Job, args: string[], scan = false) {
   } catch (error) {
     ctx.signal.throwIfAborted();
     const detail = error as { stdout?: string; stderr?: string };
-    throw new Error(`${label} failed: ${detail.stdout ?? ''} ${detail.stderr ?? ''}`
-      .replaceAll(ctx.config.sonar.token, '[redacted]'), { cause: error });
+    const message = `${label} failed: ${detail.stdout ?? ''} ${detail.stderr ?? ''}`;
+    const token = ctx.config.sonar.token;
+    throw new Error(token ? message.replaceAll(token, '[redacted]') : message, { cause: error });
   }
 }
 

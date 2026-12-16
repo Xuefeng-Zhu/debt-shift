@@ -1,3 +1,4 @@
+import { existsSync, symlinkSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ensureWorktree, head } from '../git/worktree.js';
 import { fixPrompt } from '../tirion/worker.js';
@@ -14,6 +15,9 @@ export function fail(ctx: Context, job: Job, reason: string, retry = true) {
 
 export function prepare(ctx: Context, job: Job) {
   const work = ensureWorktree(ctx.config.target, resolve('state/worktrees'), job.issue);
+  const dependencies = resolve(ctx.config.target, 'node_modules');
+  const link = resolve(work.path, 'node_modules');
+  if (existsSync(dependencies) && !existsSync(link)) symlinkSync(dependencies, link, 'dir');
   job.work = { ...work, base: head(work.path) };
 }
 

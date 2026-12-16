@@ -20,6 +20,12 @@ it('defaults to OpenSlot with bounded local work and no scan or PRs', () => {
   });
 });
 
+it('requires explicit public reads to omit a token and never allows anonymous scans', () => {
+  expect(() => loadConfig({})).toThrow('SONAR_TOKEN');
+  expect(loadConfig({ SONAR_PUBLIC_READS: '1' }).sonar.token).toBe('');
+  expect(() => loadConfig({ SONAR_PUBLIC_READS: '1', DEBT_SHIFT_SCAN: '1' })).toThrow('SONAR_TOKEN');
+});
+
 it('accepts explicit publishing, scripted models and budgets', () => {
   expect(loadConfig({
     SONAR_TOKEN: 'test', GITHUB_TOKEN: 'gh', DEBT_SHIFT_OPEN_PRS: '1',
@@ -91,6 +97,10 @@ const issue: Issue = {
 
 it('grades by scope, severity, rule and test location', () => {
   expect(assessRisk(issue).grade).toBe('low');
+  const heading = { ...issue, rule: 'typescript:S6850', file: 'card.tsx' };
+  expect(assessRisk(heading).grade).toBe('medium');
+  expect(assessRisk({ ...heading, endLine: 15 }).grade).toBe('high');
+  expect(assessRisk({ ...heading, file: 'other.ts' }).grade).toBe('high');
   expect(assessRisk({ ...issue, endLine: 6 }, 2).grade).toBe('medium');
   expect(assessRisk({ ...issue, rule: 'S1874' }).grade).toBe('medium');
   const major = { ...issue, severity: 'MAJOR' };

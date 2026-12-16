@@ -30,6 +30,9 @@ export function assessRisk(issue: Issue, maxLines = 50): Risk {
   const lines = (endLine ?? line) - line + 1;
   if (lines > maxLines) return { grade: 'high', reason: `${lines} lines exceed budget` };
   const id = rule.replace(/^(typescript|javascript):/, '');
+  if (rule === 'typescript:S6850' && file.endsWith('.tsx') && lines <= 10) {
+    return { grade: 'medium', reason: 'Heading wrapper: require explicit rendering of existing children' };
+  }
   if (!mechanical.has(id)) return { grade: 'high', reason: `Rule not allowlisted: ${rule}` };
 
   const test = /(^|\/)(__tests__|tests?|spec)\/|\.(test|spec)\.[cm]?[jt]sx?$/.test(file);

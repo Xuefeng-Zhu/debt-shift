@@ -42,7 +42,7 @@ export class SonarClient {
     const url = new URL(`/api/${endpoint}`, this.config.host);
     url.search = new URLSearchParams(params).toString();
     const response = await this.request(url, {
-      headers: { Authorization: `Bearer ${this.config.token}` },
+      headers: this.config.token ? { Authorization: `Bearer ${this.config.token}` } : {},
       redirect: 'error', signal: AbortSignal.timeout(30_000),
     });
     if (!response.ok) throw new Error(`Sonar ${endpoint}: HTTP ${response.status}`);

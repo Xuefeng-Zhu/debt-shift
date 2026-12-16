@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
@@ -39,6 +39,8 @@ function setup(root: string) {
   git('config', 'user.name', 'Test');
   git('config', 'user.email', 'test@example.org');
   for (const file of ['one.ts', 'two.ts']) writeFileSync(join(repo, file), 'before\n');
+  writeFileSync(join(repo, '.gitignore'), '/node_modules\n');
+  mkdirSync(join(repo, 'node_modules'));
   git('add', '.');
   git('commit', '-qm', 'fixture');
 }
@@ -61,6 +63,8 @@ it('resumes the in-flight Omega step after SIGKILL without repeating completed w
     const checkpoint = () => JSON.parse(read(`state/${id}/checkpoint.json`));
     expect(checkpoint().nextNodeIds).toEqual(['fix_1_1']);
     expect(ledger()?.issues.one?.status).toBe('done');
+    expect(readlinkSync(join(root, 'state/worktrees/debt-shift/S1128-one/node_modules')))
+      .toBe(join(root, 'repo/node_modules'));
     await launch(root, 'night', '--resume').exit;
     expect(checkpoint().phase).toBe('finished');
     expect(ledger()?.issues).toMatchObject({

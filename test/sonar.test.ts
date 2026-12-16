@@ -58,6 +58,14 @@ it('fetches branch-specific measures and quality gate and handles an empty issue
   expect(client.issueUrl('a&b')).toBe('https://sonarqube.us/project/issues?id=demo&open=a%26b');
 });
 
+it('omits the authorization header for public projects without a token', async () => {
+  const client = new SonarClient({ ...config, token: '' }, async (_, init) => {
+    expect(new Headers(init?.headers).has('Authorization')).toBe(false);
+    return Response.json(fixture.gate);
+  });
+  expect(await client.qualityGate()).toBe('ERROR');
+});
+
 it('distinguishes missing measures from zero', async () => {
   const { client } = fake({ component: { measures: [] } });
   expect((await client.measures()).debtMinutes).toBeUndefined();
